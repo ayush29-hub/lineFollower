@@ -1,0 +1,116 @@
+//L298N Module
+//Left Wheel
+int IN1 = 13;
+int IN2 = 14;
+int ENA = 16;
+
+//Right Wheel
+int IN3 = 27;
+int IN4 = 26;
+int ENB = 17;
+
+//IR Sensor
+int LPin = 34;
+int CPin = 35;
+int RPin = 32;
+int LVal;
+int CVal;
+int RVal;
+void setup() {
+  // put your setup code here, to run once:
+
+  Serial.begin(9600);
+
+  //L298N Module
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
+  //IR Sensor
+  pinMode(LPin, INPUT);
+  pinMode(CPin, INPUT);
+  pinMode(RPin, INPUT);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  LVal = digitalRead(LPin);
+  CVal = digitalRead(CPin);
+  RVal = digitalRead(RPin);
+  Serial.print("LVal = ");
+  Serial.print(LVal);
+  Serial.print(" ");
+
+  Serial.print("CVal = ");
+  Serial.print(CVal);
+  Serial.print(" ");
+
+  Serial.print("RVal = ");
+  Serial.println(RVal);
+  Serial.print(" ");
+
+  if((LVal == 0)&&(CVal == 0)&&(RVal == 0)){
+    stopMoving();
+  }
+  else if((LVal == 1)&&(CVal == 1)&&(RVal == 1)){
+    stopMoving();
+  }
+  else if((LVal == 1)&&(CVal == 0)&&(RVal == 1)){
+    stopMoving();
+  }
+  else if((LVal == 1)&&(CVal == 0)&&(RVal == 0)){
+    moveLeft();
+  }
+  else if((LVal == 1)&&(CVal == 1)&&(RVal == 0)){
+    moveLeft();
+  }
+  else if((LVal == 0)&&(CVal == 1)&&(RVal == 0)){
+    moveStraight();
+  }
+  else if((LVal == 0)&&(CVal == 0)&&(RVal == 1)){
+    moveRight();
+  }
+  else if((LVal == 0)&&(CVal == 1)&&(RVal == 1)){
+    moveRight();
+  }
+}
+
+void moveRight(){
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  analogWrite(ENA, 100);
+  analogWrite(ENB, 100);
+}
+
+void moveLeft(){
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 100);
+  analogWrite(ENB, 100);
+}
+
+void moveStraight(){
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 100);
+  analogWrite(ENB, 100);
+}
+
+void stopMoving(){
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 100);
+  analogWrite(ENB, 100);
+}
